@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan | Web Developer</title>
+<meta name="description" content="Portfolio of Alex Morgan, a web developer building fast, accessible websites.">
+<style>
+:root{
+  --navy:#0f2142; --navy-2:#1b3566; --navy-3:#2c4a85;
+  --white:#fff; --grey:#f1f3f7; --grey-2:#dfe3ea; --text:#26324a; --muted:#5d6a82;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.65;font-size:1.0625rem}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid #7fa6ee;outline-offset:3px}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+section{padding:5.5rem 0}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.2;font-weight:700}
+h2{font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:.75rem}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:2.5rem}
+
+/* Navigation */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(15,33,66,.96);backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--white);text-decoration:none}
+.links{display:flex;gap:.25rem;list-style:none}
+.links a{display:block;padding:.5rem .9rem;border-radius:6px;color:#c9d4ec;text-decoration:none;font-size:.97rem;transition:background .2s,color .2s}
+.links a:hover,.links a.active{color:var(--white);background:var(--navy-2)}
+.menu-btn{display:none;background:none;border:1px solid #4a63a0;color:var(--white);border-radius:6px;padding:.4rem .7rem;font-size:1rem;cursor:pointer}
+
+/* Hero */
+.hero{background:var(--navy);color:var(--white);padding:9rem 0 6rem;min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-140px;bottom:-180px;width:520px;height:520px;border-radius:50%;background:var(--navy-2);opacity:.55}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .8fr;gap:3rem;align-items:center}
+.hero h1{color:var(--white);font-size:clamp(2.4rem,6.5vw,4.4rem);letter-spacing:-.02em;margin-bottom:1.25rem}
+.hero p{color:#c9d4ec;max-width:52ch;font-size:1.15rem;margin-bottom:2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:600;transition:transform .15s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:var(--white);color:var(--navy)}
+.btn-light:hover{background:var(--grey)}
+.btn-outline{border-color:#6f89c4;color:var(--white)}
+.btn-outline:hover{background:var(--navy-2)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-navy:hover{background:var(--navy-2)}
+.portrait{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;background:var(--white);display:grid;place-items:center;font-family:var(--serif);font-size:5.5rem;font-weight:700;color:var(--navy);box-shadow:0 0 0 12px var(--navy-2)}
+.hero-in>*{animation:rise .8s both}
+.hero-in>*:nth-child(2){animation-delay:.12s}
+.hero-in>*:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* About */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:start}
+.about-grid p+p{margin-top:1rem}
+.facts{background:var(--grey);border-radius:14px;padding:1.75rem;list-style:none}
+.facts li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--grey-2)}
+.facts li:last-child{border:0}
+.facts span{color:var(--muted)}
+.facts strong{color:var(--navy);text-align:right}
+
+/* Skills */
+#skills{background:var(--grey)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.panel{background:var(--white);border-radius:14px;padding:1.75rem;border:1px solid var(--grey-2)}
+.panel h3{font-size:1.25rem;margin-bottom:1.25rem}
+.skill{margin-bottom:1.1rem}
+.skill:last-child{margin-bottom:0}
+.skill-top{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:.35rem}
+.skill-top b{color:var(--navy);font-weight:600}
+.bar{height:8px;background:var(--grey);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--navy-3);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.75rem}
+.card{border:1px solid var(--grey-2);border-radius:14px;overflow:hidden;background:var(--white);display:flex;flex-direction:column}
+.thumb{height:170px;background:var(--navy);display:grid;place-items:center;color:var(--white)}
+.thumb:nth-child(1){background:var(--navy)}
+.card:nth-child(2) .thumb{background:var(--navy-2)}
+.card:nth-child(3) .thumb{background:var(--navy-3)}
+.thumb svg{width:64px;height:64px;stroke:var(--white);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card-body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.3rem;margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:1rem;margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem;list-style:none}
+.tags li{background:var(--grey);color:var(--navy);font-size:.82rem;padding:.2rem .65rem;border-radius:99px}
+.card a.more{margin-top:auto;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--grey-2);align-self:flex-start;padding-bottom:2px}
+.card a.more:hover{border-color:var(--navy)}
+
+/* Contact */
+#contact{background:var(--grey)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
+.contact-list{list-style:none;margin-top:1.5rem}
+.contact-list li{margin-bottom:1rem}
+.contact-list span{display:block;color:var(--muted);font-size:.9rem}
+.contact-list a{color:var(--navy);font-weight:600;text-decoration:none}
+.contact-list a:hover{text-decoration:underline}
+form{background:var(--white);border:1px solid var(--grey-2);border-radius:14px;padding:2rem}
+label{display:block;font-weight:600;color:var(--navy);margin-bottom:.35rem;font-size:.95rem}
+input,textarea{width:100%;padding:.8rem 1rem;border:1px solid #c3cada;border-radius:8px;font:inherit;color:var(--text);background:var(--white);margin-bottom:1.1rem}
+input:focus,textarea:focus{outline:none;border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(44,74,133,.2)}
+textarea{min-height:130px;resize:vertical}
+.err{color:#b3261e;font-size:.88rem;margin:-.7rem 0 1rem;min-height:0}
+#status{margin-top:1rem;font-weight:600;color:var(--navy)}
+
+footer{background:var(--navy);color:#c9d4ec;text-align:center;padding:2rem 0;font-size:.95rem}
+
+/* Responsive */
+@media (max-width:860px){
+  section{padding:4rem 0}
+  .hero .wrap,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .portrait{order:-1;width:150px;font-size:3.2rem;box-shadow:0 0 0 8px var(--navy-2)}
+  .hero{padding-top:7rem;min-height:auto}
+  .hero::after{width:320px;height:320px}
+  .menu-btn{display:block}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--navy);padding:.5rem 1.25rem 1rem;display:none;border-top:1px solid var(--navy-2)}
+  .links.open{display:flex}
+  .links a{padding:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#home" class="logo">Alex Morgan</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-in">
+        <h1>Hi, I’m Alex. I build websites people enjoy using.</h1>
+        <p>I’m a front-end web developer who turns ideas into fast, accessible and well-designed websites. Welcome to my portfolio.</p>
+        <div class="btns">
+          <a class="btn btn-light" href="#projects">View my projects</a>
+          <a class="btn btn-outline" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="portrait" aria-hidden="true">AM</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>About me</h2>
+        <p>I’m a web developer with five years of experience building websites and web apps for small businesses, startups and non-profits. I care about clean code, clear design and pages that load quickly on any device.</p>
+        <p>I like working closely with clients to understand what they need, then delivering something simple, reliable and easy to maintain. Outside of work I mentor beginners, hike and take photos.</p>
+        <p style="margin-top:1.5rem"><a class="btn btn-navy" href="#contact">Work with me</a></p>
+      </div>
+      <ul class="facts">
+        <li><span>Based in</span><strong>London, UK</strong></li>
+        <li><span>Experience</span><strong>5 years</strong></li>
+        <li><span>Focus</span><strong>Front-end development</strong></li>
+        <li><span>Availability</span><strong>Open to freelance work</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="lead">The tools and techniques I use every day to design, build and ship websites.</p>
+      <div class="skill-grid" id="skillGrid">
+        <div class="panel">
+          <h3>Front-end</h3>
+          <div class="skill"><div class="skill-top"><b>HTML &amp; CSS</b><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+          <div class="skill"><div class="skill-top"><b>JavaScript</b><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+          <div class="skill"><div class="skill-top"><b>React</b><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+        </div>
+        <div class="panel">
+          <h3>Back-end &amp; data</h3>
+          <div class="skill"><div class="skill-top"><b>Node.js</b><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+          <div class="skill"><div class="skill-top"><b>SQL databases</b><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+          <div class="skill"><div class="skill-top"><b>REST APIs</b><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+        </div>
+        <div class="panel">
+          <h3>Design &amp; workflow</h3>
+          <div class="skill"><div class="skill-top"><b>Responsive design</b><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+          <div class="skill"><div class="skill-top"><b>Figma</b><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+          <div class="skill"><div class="skill-top"><b>Git &amp; GitHub</b><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="lead">A selection of recent work. Replace these samples with your own projects and links.</p>
+      <div class="proj-grid">
+        <article class="card">
+          <div class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <div class="card-body">
+            <h3>Online Shop</h3>
+            <p>A fast e-commerce site with product search, a shopping cart and a simple checkout for a local ceramics studio.</p>
+            <ul class="tags"><li>React</li><li>Node.js</li><li>Stripe</li></ul>
+            <a class="more" href="#" aria-label="View Online Shop project">View project</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <div class="card-body">
+            <h3>Sales Dashboard</h3>
+            <p>An interactive dashboard that turns monthly sales data into clear charts, filters and exportable reports.</p>
+            <ul class="tags"><li>JavaScript</li><li>Chart.js</li><li>REST API</li></ul>
+            <a class="more" href="#" aria-label="View Sales Dashboard project">View project</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <div class="card-body">
+            <h3>Fitness Tracker App</h3>
+            <p>A mobile-first web app for logging workouts and tracking weekly progress, designed to work offline.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>PWA</li></ul>
+            <a class="more" href="#" aria-label="View Fitness Tracker App project">View project</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Contact</h2>
+        <p>Have a project in mind or just want to say hello? Send a message and I’ll reply within two working days.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li><span>Phone</span><a href="tel:+440000000000">+44 0000 000000</a></li>
+          <li><span>Location</span>London, UK</li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name">
+        <div class="err" id="e-name" role="alert"></div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <div class="err" id="e-email" role="alert"></div>
+        <label for="msg">Message</label>
+        <textarea id="msg" name="msg"></textarea>
+        <div class="err" id="e-msg" role="alert"></div>
+        <button class="btn btn-navy" type="submit">Send message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Alex Morgan. All rights reserved.</div>
+</footer>
+
+<script>
+(function () {
+  // Mobile menu
+  var btn = document.getElementById('menuBtn');
+  var links = document.getElementById('links');
+  btn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Highlight the current section in the nav
+  var navLinks = document.querySelectorAll('.links a');
+  var sections = document.querySelectorAll('main section');
+  function setActive() {
+    var y = window.scrollY + 120, current = 'home';
+    sections.forEach(function (s) { if (s.offsetTop <= y) current = s.id; });
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+  // Animate skill bars when they scroll into view
+  var bars = document.querySelectorAll('.bar i');
+  function fill() { bars.forEach(function (b) { b.style.width = b.dataset.w + '%'; }); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { fill(); io.disconnect(); }
+    }, { threshold: 0.25 });
+    io.observe(document.getElementById('skillGrid'));
+  } else { fill(); }
+
+  // Contact form validation
+  var form = document.getElementById('form');
+  var status = document.getElementById('status');
+  function setErr(id, text) { document.getElementById('e-' + id).textContent = text; return !text; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), email = form.email.value.trim(), msg = form.msg.value.trim();
+    var ok = true;
+    ok = setErr('name', name ? '' : 'Enter your name.') && ok;
+    ok = setErr('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Enter a valid email address.') && ok;
+    ok = setErr('msg', msg.length >= 10 ? '' : 'Write a message of at least 10 characters.') && ok;
+    if (!ok) { status.textContent = ''; return; }
+    // No server is connected, so open the visitor's email app with the message filled in.
+    // Change hello@example.com to your own address.
+    var body = encodeURIComponent(msg + '\n\n' + name + '\n' + email);
+    window.location.href = 'mailto:hello@example.com?subject=' + encodeURIComponent('Portfolio message from ' + name) + '&body=' + body;
+    status.textContent = 'Thanks, ' + name + '. Your email app should open so you can send the message.';
+    form.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
